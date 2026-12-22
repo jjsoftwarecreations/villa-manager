@@ -1,0 +1,111 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+
+@theme inline {
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+  --color-fondo: var(--fondo);
+  --color-superficie: var(--superficie);
+  --color-borde: var(--borde);
+  --color-tinta: var(--tinta);
+  --color-tenue: var(--tenue);
+  --color-acento: var(--acento);
+  --color-acento-fuerte: var(--acento-fuerte);
+  --color-acento-suave: var(--acento-suave);
+  --color-sobre-acento: var(--sobre-acento);
+  --color-lateral: var(--lateral);
+  --color-bien: var(--bien);
+  --color-bien-suave: var(--bien-suave);
+  --color-aviso: var(--aviso);
+  --color-aviso-suave: var(--aviso-suave);
+  --color-mal: var(--mal);
+  --color-mal-suave: var(--mal-suave);
+  --color-airbnb: var(--airbnb);
+  --color-directa: var(--directa);
+}
+
+:root {
+  color-scheme: light dark;
+  --fondo: #f7f5f7;
+  --superficie: #ffffff;
+  --borde: #e3dce2;
+  --tinta: #2a1b28;
+  --tenue: #6a5a67;
+  --acento: #6a2c5b;
+  --acento-fuerte: #54224a;
+  --acento-suave: #f2e7ef;
+  --sobre-acento: #ffffff;
+  --lateral: #3b1834;
+  --bien: #1a6e45;
+  --bien-suave: #e0f2e8;
+  --aviso: #855000;
+  --aviso-suave: #fcf0d8;
+  --mal: #a8232f;
+  --mal-suave: #fbe7e8;
+  --airbnb: #c93a53;
+  --directa: #2a6f77;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fondo: #1b141a;
+    --superficie: #271d25;
+    --borde: #43353f;
+    --tinta: #f4edf2;
+    --tenue: #b9a7b4;
+    --acento: #dba6cd;
+    --acento-fuerte: #e9c3df;
+    --acento-suave: #432a3c;
+    --sobre-acento: #2b1025;
+    --lateral: #140e13;
+    --bien: #7fd3a5;
+    --bien-suave: #1d3a2b;
+    --aviso: #f0bf6c;
+    --aviso-suave: #40300f;
+    --mal: #ff9ea5;
+    --mal-suave: #4a1f24;
+    --airbnb: #c93a53;
+    --directa: #2a6f77;
+  }
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-fondo text-tinta font-sans text-[0.9375rem] leading-normal antialiased;
+  }
+  button,
+  select,
+  label:has(input[type='checkbox']) {
+    cursor: pointer;
+  }
+  :disabled {
+    cursor: not-allowed;
+  }
+  :focus-visible {
+    @apply outline-acento outline-2 outline-offset-2;
+  }
+  h1,
+  h2 {
+    text-wrap: balance;
+  }
+  dialog::backdrop {
+    background: rgb(20 10 18 / 55%);
+  }
+}
+
+@layer components {
+  .control {
+    @apply border-borde bg-superficie text-tinta min-h-11 w-full rounded-lg border px-3 py-2;
+  }
+  .tarjeta {
+    @apply border-borde bg-superficie rounded-xl border;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
